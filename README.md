@@ -14,17 +14,10 @@ A Chrome & Edge (Manifest V3) Side Panel extension for **Daft.ie** apartment hun
 - **Native Daft Heart Button Sync**: Clicking Daft's native heart/favourite button while browsing automatically adds or removes that listing in your Side Panel working list (even if the Side Panel is closed).
 - **Auto-Cleanup of Rented / Expired Listings**: Re-scanning your Saved Ads page performs a live availability check (detecting 404/410, redirects, `EXPIRED`, `Let Agreed`, and rented banners) and automatically removes unavailable listings from **both your Side Panel list and Daft.ie's Saved Ads**.
 - **BER & Lease Restriction Tags**: Highlights official Irish BER color badges (`A1–G`, `Exempt`) and common gotchas (`Mon–Fri / Digs only`, `Owner Occupied`, `Students Only`, `Single Occupancy`, `No Pets`, `Deposit`, minimum lease, etc.).
+- **Per-Listing Personal Notes & Cross-Device Sync (`📝`)**: Add, edit, search, and clear personal notes on any listing (viewing times, landlord replies, pros/cons). Your **saved listing list, settings, and notes** automatically sync across devices signed into the same Chrome or Edge account via `chrome.storage.sync`, persist across cache clears, and are included in Markdown, JSON, and CSV exports.
+- **Auto-Pin Currently Viewed Listing**: Opening or switching to any Daft.ie listing already in your shortlist immediately pins and highlights it (`👁️ Viewing now`) at the top of the Side Panel so you can inspect its bills, total cost, and notes at a glance.
 - **Export for External AI Comparison (`📤`)**: One-click **Copy for AI** (Markdown summary table + detailed evidence + comparison prompt), plus **Markdown**, **JSON**, and Excel-friendly **CSV** downloads.
 - **Bilingual UI (English / 简体中文)**: Defaults to **English**; switch instantly between English and Simplified Chinese in Settings (`⚙️`).
-
-## Installation (Chrome / Edge)
-
-1. Open your browser's extensions page:
-   - **Chrome**: `chrome://extensions/`
-   - **Edge**: `edge://extensions/`
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this project folder.
-4. Pin **Irish Rental Assistant** to your toolbar for quick access to the Side Panel.
 
 ## Quick Start
 
@@ -39,19 +32,6 @@ A Chrome & Edge (Manifest V3) Side Panel extension for **Daft.ie** apartment hun
    - Adjust monthly baseline rates for uncovered Bills & Gym (or pick **Whole Rent** / **Room Share** presets).
 5. Open **📤 Export** to copy a structured Markdown comparison for ChatGPT / Claude / Copilot, or download `.md`, `.json`, or `.csv`.
 
-## Project Structure
-
-- `manifest.json` — Manifest V3 configuration, permissions, and content script registration.
-- `background.js` — Opens Side Panel and syncs native heart clicks to the working list.
-- `content.js` — On-demand scanner for Daft.ie Saved Ads and search result pages.
-- `heart_watcher.js` — Listens for real user clicks on Daft.ie's native heart/save buttons.
-- `lib/parser.js` — Parses `__NEXT_DATA__` / HTML for bills, gym, BER, restrictions, coordinates, status, and cost estimation.
-- `lib/commute.js` — Nominatim geocoding, OSRM road distance, urban duration estimation, and local caching.
-- `lib/exporter.js` — Markdown, JSON, and UTF-8 BOM CSV exporters.
-- `lib/i18n.js` — English & Simplified Chinese localization strings and dynamic formatters.
-- `lib/storage.js` — Local caching (24h TTL for listings), settings, and working list persistence.
-- `sidepanel/` — Side Panel UI (`sidepanel.html`, `sidepanel.css`, `sidepanel.js`).
-
 ---
 
 ### 简体中文简介
@@ -62,4 +42,6 @@ A Chrome & Edge (Manifest V3) Side Panel extension for **Daft.ie** apartment hun
 - 自动计算并缓存通勤道路距离与预计时长；
 - 监听 Daft 网页原生红心按钮，自动同步增删列表；
 - 重扫 Saved Ads 时自动清理已租/下架房源（同步从列表和 Daft 收藏夹移除）；
+- 支持为每个房源添加个人备注，并通过 `chrome.storage.sync` 同账号跨设备自动同步房源清单、设置与备注（可搜索、清除缓存不丢失、导出自动携带）；
+- 点开列表中的任意房源页时，侧边栏自动将该房源置顶高亮并滚回顶部，方便一眼查看详情；
 - 支持一键复制 Markdown 给 AI 对比，或导出 MD / JSON / CSV。
